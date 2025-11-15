@@ -121,7 +121,16 @@ class _HomeScreenState extends State<HomeScreen> {
                               context,
                               '/edit',
                               arguments: note,
-                            ).then((_) => _loadNotes());
+                            ).then((result) {
+                              if (result is Note) {
+                                setState(() {
+                                  int index = _notes.indexWhere((n) => n.id == result.id);
+                                  if (index != -1) {
+                                    _notes[index] = result;
+                                  }
+                                });
+                              }
+                            });
                           },
                         ),
                         IconButton(
@@ -135,7 +144,16 @@ class _HomeScreenState extends State<HomeScreen> {
                         context,
                         '/edit',
                         arguments: note,
-                      ).then((_) => _loadNotes());
+                      ).then((result) {
+                        if (result is Note) {
+                          setState(() {
+                            int index = _notes.indexWhere((n) => n.id == result.id);
+                            if (index != -1) {
+                              _notes[index] = result;
+                            }
+                          });
+                        }
+                      });
                     },
                   ),
                 );

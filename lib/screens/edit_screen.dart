@@ -46,14 +46,32 @@ class _EditScreenState extends State<EditScreen> {
         createdAt: DateTime.now(),
         userId: widget.userId,
       );
-      await _dbHelper.insertNote(newNote);
-      Navigator.pop(context, newNote);
+      int result = await _dbHelper.insertNote(newNote);
+      if (result > 0) {
+        newNote.id = result;
+        Navigator.pop(context, newNote);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Erreur lors de la création de la note.')),
+        );
+      }
     } else {
       // Update existing note
-      _note!.title = title;
-      _note!.content = content;
-      await _dbHelper.updateNote(_note!);
-      Navigator.pop(context);
+      Note updatedNote = Note(
+        id: _note!.id,
+        title: title,
+        content: content,
+        createdAt: _note!.createdAt,
+        userId: _note!.userId,
+      );
+      int result = await _dbHelper.updateNote(updatedNote);
+      if (result > 0) {
+        Navigator.pop(context, updatedNote);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Erreur lors de la mise à jour de la note.')),
+        );
+      }
     }
   }
 
